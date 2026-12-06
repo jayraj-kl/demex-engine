@@ -1,6 +1,16 @@
-# Search Engine Project
+# DEMEX
 
-A modern web search engine with a crawler backend and a Next.js frontend. This project consists of two main components:
+Crawl. Index. Rank. Search. A search engine built from scratch: a TypeScript crawler fills PostgreSQL, an indexer computes PageRank over the link graph, and a Next.js UI ranks results by TF-IDF × PageRank.
+
+**[▶ Watch the 30-second demo](assets/demo.mp4)**
+
+## How ranking works
+
+- The crawler follows `robots.txt`, stores each page's text and its outgoing links, and builds the link graph.
+- The indexer computes a PageRank for every page from that graph.
+- At query time, a result must contain **every** query term. IDF is computed for each term, the score is Σ(term frequency × IDF) × PageRank, and results come back 50 to a page.
+
+This project consists of two main components:
 
 1. **crawler** - A TypeScript-based web crawler and indexer
 2. **demex** - A Next.js frontend search interface with modern UI components
@@ -59,8 +69,8 @@ Key technologies:
 ### Step 1: Clone the Repository
 
 ```powershell
-git clone <repository-url>
-cd search-engine
+git clone https://github.com/jayraj-kl/demex-engine.git
+cd demex-engine
 ```
 
 ### Step 2: Start the Database
@@ -148,9 +158,9 @@ DATABASE_URL=postgres://myuser:mypassword@localhost:5433/mydb
 2. Develop/run the frontend to access the search functionality
 3. Make changes to the schema using Drizzle ORM and generate migrations as needed
 
-## Demo Video
+## Screen Recording
 
-Below is a demonstration of the search engine in action:
+A raw recording of the search engine in action:
 
 https://github.com/user-attachments/assets/078d307d-7088-4385-8303-eb7896543732
 
